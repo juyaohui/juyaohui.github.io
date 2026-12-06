@@ -23,7 +23,7 @@ private-src/                         明文源（gitignore，自己备份）
 .secrets/private-docs.password       全局密码（gitignore）
 apps/web/src/public/private/
   manifest.json                      公开元数据
-  weibo-archive.enc                  密文（约 4.3 MB）
+  weibo-archive.enc                  密文（约 2.2 MB，图片 520px）
 ```
 
 ## 加一篇文档

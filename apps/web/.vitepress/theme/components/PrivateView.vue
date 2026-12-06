@@ -111,6 +111,10 @@ async function unlock(doc: PrivateDoc | null = selected.value) {
     passwordInput.value?.focus();
     return;
   }
+  if (!globalThis.crypto?.subtle) {
+    error.value = "当前页面不是 HTTPS，浏览器不提供解密能力；请用 https://juyaohui.github.io/private/ 打开";
+    return;
+  }
   loading.value = true;
   error.value = "";
   const attempt = password.value;
