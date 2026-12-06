@@ -148,10 +148,20 @@ Jade 的电脑 · 手机同步服务
 
 > **为什么公开站点里不能直接同步？** 浏览器会拦截 `https://` 页面访问局域网 `http://` 接口。同步面板由电脑端服务提供（同源 HTTP），公开主页只负责展示与说明。详见 [docs/SYNC.md](docs/SYNC.md)。
 
+### 私密文档（密码解锁）
+
+`/private/` 是一个加密文档页：正文和图片都用 **AES-256-GCM + PBKDF2-SHA256（60 万次）** 加密，仓库里只有 `.enc` 密文。
+
+- 明文放 `private-src/`（已 gitignore），只提交 `apps/web/src/public/private/`
+- 全局密码在 `.secrets/private-docs.password`（已 gitignore）
+- 浏览器输入密码后本地解密，密码不落盘、不上传
+- 加文档：编辑 `private-src/manifest.json` → `pnpm encrypt:private` → `pnpm build`
+
+详见 [docs/PRIVATE.md](docs/PRIVATE.md)。目前第一份是加密后的「微博存档」（49 条 + 53 图）。
+
 ### Android App（随记）
 
 除了手机浏览器，还做了一个 622 KB 的原生 APK：
-
 - 本地记笔记，离线保存，杀进程不丢
 - 支持插入图片（自动压缩到长边 1600px），同步后网页文章直接渲染
 - App 内扫码配对（扫电脑 `/pair` 二维码），也可以手动输入 IP + 配对码

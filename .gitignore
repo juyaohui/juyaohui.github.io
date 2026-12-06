@@ -15,6 +15,9 @@ Thumbs.db
 screenshots/
 tmp/
 
+# Private document plaintext (only ciphertext under apps/web/src/public/private is committed)
+private-src/
+
 # Android app build artifacts (source + published APK under apps/web are tracked)
 android/build/
 android/libs/

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T13:23:00.876Z",
+  "docs": [
+    {
+      "id": "weibo-archive",
+      "title": "微博存档 · 李小玉啦啦啦",
+      "date": "2026-12-06",
+      "summary": "2017-10-28 ~ 2026-11-15，49 条微博、53 张图片。",
+      "tags": [
+        "微博",
+        "存档"
+      ],
+      "type": "html",
+      "file": "/private/weibo-archive.enc",
+      "size": 4546060,
+      "encrypted": true
+    }
+  ]
+}

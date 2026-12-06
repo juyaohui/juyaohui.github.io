@@ -117,6 +117,7 @@ export const nav = [
   { text: "文章", link: "/posts/" },
   { text: "时间线", link: "/timeline/" },
   { text: "笔记", link: "/notes/" },
+  { text: "私密", link: "/private/" },
   { text: "样式", link: "/styles/" },
   { text: "手机同步", link: "/sync/" },
 ];

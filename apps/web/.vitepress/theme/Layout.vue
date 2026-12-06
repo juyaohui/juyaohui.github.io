@@ -9,6 +9,7 @@ import PostsView from "./components/PostsView.vue";
 import TimelineView from "./components/TimelineView.vue";
 import StylesView from "./components/StylesView.vue";
 import SyncView from "./components/SyncView.vue";
+import PrivateView from "./components/PrivateView.vue";
 import DocView from "./components/DocView.vue";
 import NotFoundView from "./components/NotFoundView.vue";
 import { useStyle } from "./composables/useStyle";
@@ -34,6 +35,7 @@ const isApp = computed(() => layout.value === "sync");
       <TimelineView v-else-if="layout === 'timeline'" />
       <StylesView v-else-if="layout === 'styles'" />
       <SyncView v-else-if="layout === 'sync'" />
+      <PrivateView v-else-if="layout === 'private'" />
       <NotFoundView v-else-if="layout === 'notfound'" />
       <DocView v-else>
         <Content />

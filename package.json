@@ -18,6 +18,7 @@
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "migrate": "node scripts/migrate-content.mjs",
+    "encrypt:private": "node scripts/encrypt-private.mjs",
     "deploy": "node scripts/deploy-gh.mjs",
     "shot": "node scripts/screenshot.mjs"
   },
