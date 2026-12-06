@@ -42,6 +42,7 @@ const html = ref("");
 const rendered = ref("");
 const passwordInput = ref<HTMLInputElement>();
 const panel = ref<HTMLElement>();
+const envelopeCache = new Map<string, Envelope>();
 
 function formatSize(bytes: number): string {
   if (!bytes) return "";
@@ -113,13 +114,19 @@ async function unlock(doc: PrivateDoc | null = selected.value) {
   loading.value = true;
   error.value = "";
   const attempt = password.value;
+  let stage: "fetch" | "decrypt" = "fetch";
   try {
-    const response = await fetch(withBase(doc.file), { cache: "no-store" });
-    if (!response.ok) throw new Error("ciphertext missing");
-    const envelope = (await response.json()) as Envelope;
+    let envelope = envelopeCache.get(doc.id);
+    if (!envelope) {
+      const response = await fetch(withBase(doc.file), { cache: "no-store" });
+      if (!response.ok) throw new Error("ciphertext missing");
+      envelope = (await response.json()) as Envelope;
+      envelopeCache.set(doc.id, envelope);
+    }
     if (!envelope.iterations || envelope.iterations < 10_000 || envelope.iterations > 2_000_000) {
       throw new Error("invalid kdf");
     }
+    stage = "decrypt";
 
     const encoder = new TextEncoder();
     const baseKey = await crypto.subtle.importKey(
@@ -175,7 +182,7 @@ async function unlock(doc: PrivateDoc | null = selected.value) {
     unlocked.value = false;
     html.value = "";
     rendered.value = "";
-    error.value = "密码不对，或文件已损坏";
+    error.value = stage === "fetch" ? "密文下载失败，请检查网络后重试" : "密码不对，或文件已损坏";
   } finally {
     loading.value = false;
   }
@@ -245,7 +252,10 @@ onMounted(loadManifest);
           {{ loading ? "解密中…" : "解锁" }}
         </button>
         <p v-if="error" class="private-error">{{ error }}</p>
-        <p class="private-hint">密码不会发送到服务器；解锁后可连续打开其他文档，点「锁定」清除。</p>
+        <p class="private-hint">
+          首次解锁需下载 {{ formatSize(selected.size) }} 密文；密码不会发送到服务器。
+          解锁后可连续打开其他文档，点「锁定」清除。
+        </p>
       </div>
 
       <div v-else class="private-unlocked">

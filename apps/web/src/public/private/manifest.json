@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T13:23:00.876Z",
+  "generatedAt": "2026-12-06T13:28:14.025Z",
   "docs": [
     {
       "id": "weibo-archive",
@@ -13,7 +13,7 @@
       ],
       "type": "html",
       "file": "/private/weibo-archive.enc",
-      "size": 4546060,
+      "size": 2355136,
       "encrypted": true
     }
   ]
