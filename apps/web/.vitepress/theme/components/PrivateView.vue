@@ -43,6 +43,7 @@ const rendered = ref("");
 const passwordInput = ref<HTMLInputElement>();
 const panel = ref<HTMLElement>();
 const envelopeCache = new Map<string, Envelope>();
+const insecure = ref(false);
 
 function formatSize(bytes: number): string {
   if (!bytes) return "";
@@ -106,7 +107,8 @@ function lock() {
 
 async function unlock(doc: PrivateDoc | null = selected.value) {
   if (!doc) return;
-  if (!password.value) {
+  const attempt = password.value.trim();
+  if (!attempt) {
     error.value = "请输入密码";
     passwordInput.value?.focus();
     return;
@@ -117,7 +119,6 @@ async function unlock(doc: PrivateDoc | null = selected.value) {
   }
   loading.value = true;
   error.value = "";
-  const attempt = password.value;
   let stage: "fetch" | "decrypt" = "fetch";
   try {
     let envelope = envelopeCache.get(doc.id);
@@ -192,7 +193,10 @@ async function unlock(doc: PrivateDoc | null = selected.value) {
   }
 }
 
-onMounted(loadManifest);
+onMounted(() => {
+  insecure.value = !globalThis.crypto?.subtle;
+  loadManifest();
+});
 </script>
 
 <template>
@@ -205,6 +209,11 @@ onMounted(loadManifest);
         密码只在浏览器内存中，刷新或点「锁定」后失效。
       </p>
     </header>
+
+    <div v-if="insecure" class="private-warning">
+      当前页面不是 HTTPS，浏览器禁用了 WebCrypto，无法解密私密文档。
+      请用 <strong>https://juyaohui.github.io/private/</strong> 打开。
+    </div>
 
     <div v-if="listLoading" class="private-empty">正在读取文档列表…</div>
     <div v-else-if="!docs.length" class="private-empty">
@@ -291,6 +300,17 @@ onMounted(loadManifest);
   text-align: center;
   color: var(--muted);
   font-size: 14px;
+}
+
+.private-warning {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: var(--radius-sm);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  font-size: 12.5px;
+  line-height: 1.7;
 }
 
 .private-empty code {
